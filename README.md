@@ -1,37 +1,59 @@
-## Furniture Website Template
+# Stop, get & furnish: Furniture E-commerce Website
 
-A modern and responsive furniture website template built with HTML, CSS, and Tailwind CSS. This template features a clean and minimalistic design, perfect for showcasing furniture products and providing a seamless user experience.
+A multi-page, responsive furniture-store front end built with **HTML, Tailwind CSS and a little vanilla JavaScript**.
 
-## Features:
+![Home page](screenshots/home-desktop.jpg)
 
-- Modern and minimalistic design
-- Easy-to-use navigation and search functionality
-- Product showcase with images, descriptions, and prices
-- Call-to-action buttons for easy purchasing
-- Newsletter subscription form
-- Footer with links to about us, FAQ, and further information pages
+## Pages
 
-## Built with:
+| Page | What it contains |
+|---|---|
+| [`index.html`](src/index.html) | hero with an interactive category picker (Tables, Chairs, Beds, Interiors, Sofas swap the hero image), editorial banners, product cards, a featured product, sale items, newsletter sign-up |
+| [`shop.html`](src/shop.html) | category tiles (New In, Tables, Sofas, Chairs, Decors, Dining Room, Living Room) and popular products |
+| [`chairs.html`](src/chairs.html) | category listing with category tabs, a product grid and pagination |
+| [`chairdescription.html`](src/chairdescription.html) | product page: large product image, colour options, price with discount, add-to-basket / buy-now actions, delivery, guarantee and returns sections |
+| [`about.html`](src/about.html) | brand story, values and a call-to-action |
+| [`contact.html`](src/contact.html) | contact form with client-side validation and store information |
 
-- HTML5
-- CSS3
-- Tailwind CSS
-- Font Awesome icons
+<p align="center">
+  <img src="screenshots/shop.jpg" width="49%" alt="Shop page">
+  <img src="screenshots/product.jpg" width="49%" alt="Product page">
+</p>
 
-## Screenshot
-### Landing page
-![Website template](src/img/demo.png)
-### Description page
-![Website template](src/img/description.png)
+## Features
 
-## Perfect for:
+- **Responsive**: layouts stack on phones and tablets using Tailwind's `sm:`, `md:` and `lg:` breakpoints (no horizontal scrolling at 390 px width)
+- Interactive hero category picker and a contact form with validation, both in vanilla JavaScript
+- Consistent navigation, breadcrumbs and footer across all pages
+- Optimised images: photos are resized to at most 1600 px and saved as progressive JPEGs (about 6 MB in total instead of 64 MB), so pages load quickly
+- All links are relative, so the site works when opened locally and on GitHub Pages
 
-Furniture stores and online marketplaces
-Interior design and home decor websites
-E-commerce platforms
+<p align="center"><img src="screenshots/home-mobile.jpg" width="260" alt="Mobile view"></p>
 
-## Customization:
+## Run locally
 
-Easily customize the template to fit your brand's style and colors
-Add or remove sections and features as needed
-Use the template as a starting point for your own website design
+No build step is needed, because Tailwind CSS is loaded from a CDN.
+
+```bash
+git clone https://github.com/Sadia-Sultana-Tithi/Furniture-E-commerce-Website-tailwindcss.git
+cd Furniture-E-commerce-Website-tailwindcss/src
+python3 -m http.server 8000     # then open http://localhost:8000
+```
+
+You can also open `src/index.html` directly in a browser. `package.json` contains an optional Tailwind CLI watch script (`npm run dev`) for compiling `input.css` to `output.css`.
+
+## Built with
+
+HTML5 · Tailwind CSS · JavaScript (ES6)
+
+## Possible next steps
+
+- Generate the product cards from a JSON catalogue and add a working cart (for example with `localStorage`)
+- Category pages for tables, sofas and decor based on the chairs template
+- Self-host Tailwind through the CLI build to shrink the CSS
+
+## Author
+
+[Sadia Sultana](https://github.com/Sadia-Sultana-Tithi)
+
+Photos are used for a non-commercial portfolio project.

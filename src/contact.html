@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts | Stop, get &amp; furnish</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="min-h-screen">
+<!--  Start navigation bar --> 
+
+<nav class="max-w-7xl mx-auto px-2">
+    <div class="flex flex-wrap justify-between items-center gap-y-2">
+        <!-- logo class  -->
+        <div class="">
+            <a href="index.html">
+                <a href="index.html"><img src="img/logo1.jpeg" alt="Stop, get &amp; furnish logo" class="h-18 w-14"></a>
+            </a>
+        </div>
+        <!-- primary nav  -->
+        <div class="flex justify-between items-center space-x-5">
+            <p><a href="shop.html" class="hover:text-yellow-600">SHOP</a></p>
+            <p><a href="about.html" class="hover:text-yellow-600">ABOUT</a></p>
+            <p><a href="contact.html" class="hover:text-yellow-600">CONTACTS</a></p>
+        </div>
+
+        <div class="flex justify-between items-center space-x-5 ">
+            <!-- search button  -->
+            <div class="hidden md:flex items-center border rounded px-2 py-1">
+                <input type="text" placeholder="Search Furniture" class="flex-grow outline-none px-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: rgba(0, 0, 0, 1);" class="w-6 h-6 ml-2">
+                    <path d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.396 1.414-1.414-4.396-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8 3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6z"></path>
+                </svg>
+            </div>                
+            <!-- icons  -->
+            <div class="flex justify-between items-center h-1/4 space-x-5">
+                <a href="#" aria-label="Wishlist"><img src="img/heart.png" alt="heart"></a>
+                <a href="#" aria-label="Shopping bag"><img src="img/shopping-bag.png" alt="shopping cart"></a>
+            </div> 
+        </div>
+    </div>       
+</nav>
+<!-- end nav  -->
+
+<main class="max-w-7xl mx-auto px-4 md:px-8 mb-16">
+  <div class="mt-8">
+    <h1 class="font-serif text-4xl">contacts</h1>
+    <p class="mt-2 text-sm"><a href="index.html" class="hover:text-yellow-600">Home</a> &gt; contacts</p>
+  </div>
+
+  <section class="flex flex-col lg:flex-row gap-10 mt-10">
+    <div class="w-full lg:w-1/2">
+      <h2 class="font-serif text-2xl">Get in touch</h2>
+      <p class="mt-3 text-gray-600">Questions about a product, an order or a custom piece? Send us a message and we will reply within two working days.</p>
+
+      <form id="contact-form" class="mt-6 space-y-4" novalidate>
+        <div>
+          <label for="name" class="block text-sm font-semibold">Name</label>
+          <input id="name" name="name" type="text" required class="mt-1 w-full border rounded-sm p-2 focus:outline-none focus:border-yellow-600">
+        </div>
+        <div>
+          <label for="email" class="block text-sm font-semibold">Email</label>
+          <input id="email" name="email" type="email" required class="mt-1 w-full border rounded-sm p-2 focus:outline-none focus:border-yellow-600">
+        </div>
+        <div>
+          <label for="topic" class="block text-sm font-semibold">Topic</label>
+          <select id="topic" name="topic" class="mt-1 w-full border rounded-sm p-2 bg-white focus:outline-none focus:border-yellow-600">
+            <option>Product question</option>
+            <option>Order and delivery</option>
+            <option>Custom furniture</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="message" class="block text-sm font-semibold">Message</label>
+          <textarea id="message" name="message" rows="5" required class="mt-1 w-full border rounded-sm p-2 focus:outline-none focus:border-yellow-600"></textarea>
+        </div>
+        <button type="submit" class="px-5 py-2 bg-yellow-600 text-white rounded-sm font-semibold transform hover:scale-105 duration-500">Send message</button>
+        <p id="form-status" class="text-sm" role="status"></p>
+      </form>
+    </div>
+
+    <div class="w-full lg:w-1/2">
+      <img src="img/decors.jpg" alt="Decorative furniture details" class="w-full h-64 object-cover">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 text-sm">
+        <div>
+          <h3 class="font-semibold">Showroom</h3>
+          <p class="text-gray-600 mt-1">Open Mon to Sat<br>10:00 to 19:00</p>
+        </div>
+        <div>
+          <h3 class="font-semibold">Email</h3>
+          <p class="text-gray-600 mt-1 break-all">hello@stopgetfurnish.example</p>
+        </div>
+        <div>
+          <h3 class="font-semibold">Delivery</h3>
+          <p class="text-gray-600 mt-1">Free delivery on orders over $500</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Front-end only: validates the form and shows a confirmation (no message is sent anywhere).
+  document.getElementById("contact-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const status = document.getElementById("form-status");
+    if (!this.checkValidity()) {
+      status.textContent = "Please fill in your name, a valid email address and a message.";
+      status.className = "text-sm text-red-600";
+      return;
+    }
+    status.textContent = "Thank you! This is a demo site, so your message was not actually sent.";
+    status.className = "text-sm text-green-700";
+    this.reset();
+  });
+</script>
+
+<!-- start footer -->
+<footer class="bg-white rounded-sm p-6 mb-12 md:ml-12">
+    <div class="flex flex-wrap justify-between items-start mx-auto">
+      <div class="w-full md:w-2/5">
+        <p class="font-serif text-lg">Stop,get</p>
+            <p class="text-xl font-bold text-yellow-600">& <span class="text-black">furnish.</span></p>
+        <p class="text-sm text-gray-600 mt-4">We create furniture, interiors & accessories <br> with respect for people & the environment.</p>
+      </div>
+      <div class="w-1/2 md:w-1/5 text-sm mt-6 md:mt-0">
+        <h2 class="text-sm font-semibold">About us</h2>
+        <ul>
+          <li><a href="about.html" class="text-gray-600 hover:text-yellow-600">Our vision</a></li>
+          <li><a href="#" class="text-gray-600">Blog</a></li>
+          <li><a href="contact.html" class="text-gray-600 hover:text-yellow-600">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="w-1/2 md:w-1/5 text-sm mt-6 md:mt-0">
+        <h2 class="text-sm font-semibold">FAQ</h2>
+        <ul>
+          <li><a href="#" class="text-gray-600">Payment</a></li>
+          <li><a href="#" class="text-gray-600">Service</a></li>
+        </ul>
+      </div>
+      <div class="w-1/2 md:w-1/5 text-sm mt-6 md:mt-0">
+        <h2 class="text-sm font-semibold">Further Information</h2>
+        <ul>
+          <li><a href="#" class="text-gray-600">Terms of use</a></li>
+          <li><a href="#" class="text-gray-600">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer -->
+
+<!-- end main  -->
+
+</body>
+</html>
